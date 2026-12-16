@@ -2,7 +2,11 @@
 MTK_SEPOLICY_PATH := device/mediatek/sepolicy_vndr
 TRUSTY_DEVICE_PATH := device/generic/trusty
 
+ifneq ($(wildcard device/lineage/sepolicy/libperfmgr/sepolicy.mk),)
 include device/lineage/sepolicy/libperfmgr/sepolicy.mk
+else
+BOARD_VENDOR_SEPOLICY_DIRS += $(MTK_SEPOLICY_PATH)/libperfmgr
+endif
 
 BOARD_VENDOR_SEPOLICY_DIRS += $(MTK_SEPOLICY_PATH)/base/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(MTK_SEPOLICY_PATH)/base/private
